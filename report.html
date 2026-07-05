@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment Evaluation Report - Intelligent Vendor Routing Platform</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #334155;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      background-color: #f8fafc;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    header {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+    h1 {
+      font-size: 28px;
+      color: #0f172a;
+      margin: 0 0 10px 0;
+    }
+    h2 {
+      font-size: 20px;
+      color: #1e293b;
+      margin-top: 30px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
+    h3 {
+      font-size: 16px;
+      color: #334155;
+      margin-top: 20px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .meta-item strong {
+      color: #0f172a;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .stat-card {
+      background: #f1f5f9;
+      padding: 15px;
+      border-radius: 6px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      color: #64748b;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0 30px 0;
+      font-size: 13px;
+    }
+    th {
+      background-color: #f8fafc;
+      font-weight: 600;
+      color: #475569;
+      text-align: left;
+      padding: 10px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .status-badge.success {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+    .status-badge.failed {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+    .cap-tag {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 11px;
+    }
+    .strat-tag {
+      background-color: #f3e8ff;
+      color: #6b21a8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 11px;
+    }
+    .reason-cell {
+      max-width: 250px;
+      word-wrap: break-word;
+      font-style: italic;
+      color: #64748b;
+    }
+    .code-snippet {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 15px;
+      border-radius: 6px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+    }
+    .page-break {
+      page-break-before: always;
+    }
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 40px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 15px;
+    }
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+      .container {
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Assignment Submission Report: Intelligent Vendor Routing Platform</h1>
+      <div class="meta-grid">
+        <div class="meta-item"><strong>Developer Candidate:</strong> Intern Candidate</div>
+        <div class="meta-item"><strong>Submission Date:</strong> 2026-07-05</div>
+        <div class="meta-item"><strong>Repository:</strong> <a href="https://github.com/Divyanshu-23/Signzy-Assignment-2" target="_blank" style="color: #0369a1; text-decoration: underline;">https://github.com/Divyanshu-23/Signzy-Assignment-2</a></div>
+        <div class="meta-item"><strong>Stack:</strong> MongoDB, Express.js, React, Node.js (MERN)</div>
+      </div>
+    </header>
+
+    <h2>1. Executive Summary</h2>
+    <p>
+      This document compiles the implementation details and live verification data of the <strong>Intelligent Vendor Routing Platform</strong>. The system exposes a single, standardized client-facing API that dynamically routes requests (e.g. for PAN Verification or SMS delivery) to the optimal third-party vendor. Selection is determined in real-time according to configured strategy policies, dynamic cost parameters, rate limits, and live performance metrics.
+    </p>
+
+    <h2>2. System Metrics Summary (Live Test run)</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val">3</div>
+        <div class="stat-lbl">Total Router Requests</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">100.0%</div>
+        <div class="stat-lbl">Aggregate Success Rate</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">251 ms</div>
+        <div class="stat-lbl">Average Latency</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">$3.60</div>
+        <div class="stat-lbl">Total Simulated Cost</div>
+      </div>
+    </div>
+
+    <h2>3. Implemented Routing Strategies</h2>
+    <ul>
+      <li><strong>Priority-based</strong>: Sequentially cascades traffic according to priority indexes (1 to 5).</li>
+      <li><strong>Weighted-split</strong>: Loads-balances traffic dynamically matching configured weight splits (e.g., 70% to VendorA, 30% to VendorB).</li>
+      <li><strong>Lowest Latency</strong>: Evaluates performance logs from the last 10 minutes and dynamically routes requests to the fastest active vendor.</li>
+      <li><strong>Lowest Cost</strong>: Identifies healthy candidate vendors and executes the transaction on the cheapest template.</li>
+      <li><strong>Failover Routing</strong>: If a vendor encounters an outage, rate limit violation, or exceeds latency timeout guidelines, the router automatically fails over to backups.</li>
+      <li><strong>Health-based Circuit-breaking</strong>: Automatically isolates and bypasses any vendor showing a success rate lower than 50% in the last 10 minutes.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h2>4. Vendor Telemetry Details</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Vendor</th>
+          <th>Capability</th>
+          <th>Total Calls</th>
+          <th>Success Rate</th>
+          <th>Avg Latency</th>
+          <th>Cost / Call</th>
+          <th>Config priority/weights</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+      <tr>
+        <td><strong>VendorA</strong></td>
+        <td><span class="cap-tag">PAN_VERIFICATION</span></td>
+        <td>0</td>
+        <td><strong>100%</strong></td>
+        <td>150 ms</td>
+        <td>$1.50</td>
+        <td>P1 / 70%</td>
+        <td>
+          <span class="status-badge success">Healthy</span>
+        </td>
+      </tr>
+    
+      <tr>
+        <td><strong>VendorB</strong></td>
+        <td><span class="cap-tag">PAN_VERIFICATION</span></td>
+        <td>0</td>
+        <td><strong>100%</strong></td>
+        <td>150 ms</td>
+        <td>$1.20</td>
+        <td>P2 / 30%</td>
+        <td>
+          <span class="status-badge success">Healthy</span>
+        </td>
+      </tr>
+    
+      <tr>
+        <td><strong>VendorC</strong></td>
+        <td><span class="cap-tag">PAN_VERIFICATION</span></td>
+        <td>0</td>
+        <td><strong>100%</strong></td>
+        <td>150 ms</td>
+        <td>$2.00</td>
+        <td>P3 / 0%</td>
+        <td>
+          <span class="status-badge success">Healthy</span>
+        </td>
+      </tr>
+    
+      <tr>
+        <td><strong>TwilioMock</strong></td>
+        <td><span class="cap-tag">SMS_OTP</span></td>
+        <td>0</td>
+        <td><strong>100%</strong></td>
+        <td>150 ms</td>
+        <td>$0.05</td>
+        <td>P1 / 80%</td>
+        <td>
+          <span class="status-badge success">Healthy</span>
+        </td>
+      </tr>
+    
+      <tr>
+        <td><strong>PlivoMock</strong></td>
+        <td><span class="cap-tag">SMS_OTP</span></td>
+        <td>0</td>
+        <td><strong>100%</strong></td>
+        <td>150 ms</td>
+        <td>$0.03</td>
+        <td>P2 / 20%</td>
+        <td>
+          <span class="status-badge success">Healthy</span>
+        </td>
+      </tr>
+    
+      </tbody>
+    </table>
+
+    <h2>5. Active Routing Configuration</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th>Active Strategy Policy</th>
+          <th>Status</th>
+          <th>Custom Config Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+    <tr>
+      <td><strong>PAN_VERIFICATION</strong></td>
+      <td><span class="strat-tag">PRIORITY</span></td>
+      <td><span class="status-badge success">Active</span></td>
+      <td><code>{}</code></td>
+    </tr>
+  
+      </tbody>
+    </table>
+
+    <h2>6. Sample Route Audit Traces (Last 15 Hops)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Capability</th>
+          <th>Vendor Used</th>
+          <th>Status</th>
+          <th>Latency</th>
+          <th>Cost</th>
+          <th>Cascade Reasoning / Hops Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+      <tr>
+        <td>9:08:05 am</td>
+        <td><span class="cap-tag">PAN_VERIFICATION</span></td>
+        <td><strong>VendorB</strong></td>
+        <td><span class="status-badge success">SUCCESS</span></td>
+        <td>211 ms</td>
+        <td>$1.20</td>
+        <td class="reason-cell">Strategy: PRIORITY. Candidates ordered by priority. [Failed VendorA: VENDOR_DOWN] Cascade triggered. VendorB selected as fallback and processed successfully.</td>
+      </tr>
+    
+      <tr>
+        <td>9:06:35 am</td>
+        <td><span class="cap-tag">PAN_VERIFICATION</span></td>
+        <td><strong>VendorB</strong></td>
+        <td><span class="status-badge success">SUCCESS</span></td>
+        <td>282 ms</td>
+        <td>$1.20</td>
+        <td class="reason-cell">Strategy: PRIORITY. Candidates ordered by priority. (Dynamically optimized for client cost preference) (Prioritized vendors matching max latency threshold of 2000ms) VendorB processed request successfully in 282ms.</td>
+      </tr>
+    
+      <tr>
+        <td>9:05:14 am</td>
+        <td><span class="cap-tag">PAN_VERIFICATION</span></td>
+        <td><strong>VendorB</strong></td>
+        <td><span class="status-badge success">SUCCESS</span></td>
+        <td>260 ms</td>
+        <td>$1.20</td>
+        <td class="reason-cell">Strategy: PRIORITY. Candidates ordered by priority. (Dynamically optimized for client cost preference) (Prioritized vendors matching max latency threshold of 2000ms) VendorB processed request successfully in 260ms.</td>
+      </tr>
+    
+      </tbody>
+    </table>
+
+    <h2>7. Architecture & Design Principles</h2>
+    <p>
+      The architecture is built on a clean three-tiered design: client React dashboard, Node/Express middleware orchestrator, and MongoDB model repository. A mock simulator intercepts third-party API calls to inject custom delay thresholds or errors:
+    </p>
+    <div style="text-align: center; margin: 20px 0;">
+      <span style="font-family: monospace; background: #e2e8f0; padding: 10px; display: inline-block; border-radius: 4px;">
+        Client -> Unified Route Endpoint -> Strategy Engine -> Mock Sandbox (Delay/Errors/Limits) -> MongoDB Audit Logs
+      </span>
+    </div>
+
+    <footer>
+      Evaluation Assignment Report generated dynamically by Intelligent RouterAI System.
+    </footer>
+  </div>
+</body>
+</html>
+  
